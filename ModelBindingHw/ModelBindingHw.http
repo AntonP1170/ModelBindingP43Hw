@@ -1,0 +1,43 @@
+@ModelBindingHw_HostAddress = http://localhost:5106
+@id = 3
+
+### Отримати всі замовлення
+GET {{ModelBindingHw_HostAddress}}/api/orders
+Accept: application/json
+
+### Створити замовлення
+POST {{ModelBindingHw_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "number": "ORD-1",
+  "total": 123.312
+}
+
+### Отримати замовлення за Id
+GET {{ModelBindingHw_HostAddress}}/api/orders/{{id}}
+Accept: application/json
+
+### Оновити замовлення
+PUT {{ModelBindingHw_HostAddress}}/api/orders/{{id}}
+Content-Type: application/json
+
+{
+  "number": "ORD-2",
+  "total": 756.312
+}
+
+### Пошук замовлень
+GET {{ModelBindingHw_HostAddress}}/api/orders/search?number=ORD-2&minTotal=100
+Accept: application/json
+
+### Пошук без обов'язкового number
+GET {{ModelBindingHw_HostAddress}}/api/orders/search?minTotal=100
+Accept: application/json
+
+### Видалити замовлення
+DELETE {{ModelBindingHw_HostAddress}}/api/orders/{{id}}
+
+### Повторно отримати видалене замовлення
+GET {{ModelBindingHw_HostAddress}}/api/orders/{{id}}
+Accept: application/json
