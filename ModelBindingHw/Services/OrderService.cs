@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using ModelBindingHw.DTO;
 using ModelBindingHw.Models;
 using ModelBindingHw.Repository;
 
@@ -16,73 +15,46 @@ public class OrderService
 
     public async Task<List<Order>> GetOrders()
     {
-        var orders = await _dbContext.Orders.ToListAsync();
-        return orders;
+        return await _dbContext.Orders.ToListAsync();
     }
 
     public async Task<Order?> GetOrder(int id)
     {
-        var order = await _dbContext.Orders.FindAsync(id);
-        if (order == null)
-        {
-            return null;
-        }
+        return await _dbContext.Orders.FirstOrDefaultAsync(o => o.Id == id);
+    }
+
+    public async Task<Order> CreateOrder(Order order)
+    {
+        await _dbContext.Orders.AddAsync(order);
+        await _dbContext.SaveChangesAsync();
         return order;
     }
 
-    public async Task<List<Order>> SearchOrders(string number, decimal? minTotal)
+    public async Task<Order?> UpdateOrder(Order order)
     {
-        var query = _dbContext.Orders.AsQueryable();
-
-        query = query.Where(o => EF.Functions.ILike(o.Number, $"%{number}%"));
-
-        if (minTotal.HasValue)
-        {
-            query = query.Where(o => o.Total >= minTotal.Value);
-        }
-
-        return await query.ToListAsync();
-    }
-
-    public async Task<Order?> UpdateOrder(int id, OrderDTO order)
-    {
-        var existingOrder = await _dbContext.Orders.FindAsync(id);
-        if (existingOrder == null)
+        var foundedOrder = await GetOrder(order.Id);
+        if (foundedOrder == null)
         {
             return null;
         }
 
-        existingOrder.Number = order.Number;
-        existingOrder.Total = order.Total;
-        existingOrder.CreatedAt = order.CreatedAt;
+        foundedOrder.Number = order.Number;
+        foundedOrder.Total = order.Total;
+        foundedOrder.CreatedAt = order.CreatedAt;
         await _dbContext.SaveChangesAsync();
-        return existingOrder;
+        return foundedOrder;
     }
 
-    public async Task<bool> DeleteOrder(int id)
+    public async Task<Order?> DeleteOrder(int id)
     {
-        var order = await _dbContext.Orders.FindAsync(id);
-        if (order == null)
+        var foundOrder = await GetOrder(id);
+        if (foundOrder == null)
         {
-            return false;
+            return null;
         }
 
-        _dbContext.Orders.Remove(order);
+        _dbContext.Orders.Remove(foundOrder);
         await _dbContext.SaveChangesAsync();
-        return true;
+        return foundOrder;
     }
-
-    public async Task<Order> CreateOrder(OrderDTO order)
-    {
-        var createOrder = new Order
-        {
-            CreatedAt =  DateTime.UtcNow,
-            Number = order.Number,
-            Total = order.Total
-        };
-        var newOrder = await _dbContext.AddAsync(createOrder);
-        await _dbContext.SaveChangesAsync();
-        return newOrder.Entity;
-    }
-
 }

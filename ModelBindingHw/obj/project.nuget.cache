@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "pq3XVFCKK74=",
+  "dgSpecHash": "BEoIiI9rgUE=",
   "success": true,
   "projectFilePath": "/home/anton/RiderProjects/ModelBindingHw/ModelBindingHw/ModelBindingHw.csproj",
   "expectedPackageFiles": [
@@ -22,6 +22,7 @@
     "/home/anton/.nuget/packages/microsoft.entityframeworkcore.design/10.0.0/microsoft.entityframeworkcore.design.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/microsoft.entityframeworkcore.relational/10.0.0/microsoft.entityframeworkcore.relational.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/microsoft.entityframeworkcore.tools/10.0.0/microsoft.entityframeworkcore.tools.10.0.0.nupkg.sha512",
+    "/home/anton/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/microsoft.extensions.dependencymodel/10.0.0/microsoft.extensions.dependencymodel.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/microsoft.net.stringtools/17.14.28/microsoft.net.stringtools.17.14.28.nupkg.sha512",
     "/home/anton/.nuget/packages/microsoft.openapi/2.13.0/microsoft.openapi.2.13.0.nupkg.sha512",
@@ -29,6 +30,10 @@
     "/home/anton/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
     "/home/anton/.nuget/packages/npgsql/10.0.0/npgsql.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/npgsql.entityframeworkcore.postgresql/10.0.0/npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512",
+    "/home/anton/.nuget/packages/swashbuckle.aspnetcore/10.0.0/swashbuckle.aspnetcore.10.0.0.nupkg.sha512",
+    "/home/anton/.nuget/packages/swashbuckle.aspnetcore.swagger/10.0.0/swashbuckle.aspnetcore.swagger.10.0.0.nupkg.sha512",
+    "/home/anton/.nuget/packages/swashbuckle.aspnetcore.swaggergen/10.0.0/swashbuckle.aspnetcore.swaggergen.10.0.0.nupkg.sha512",
+    "/home/anton/.nuget/packages/swashbuckle.aspnetcore.swaggerui/10.0.0/swashbuckle.aspnetcore.swaggerui.10.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/system.codedom/9.0.0/system.codedom.9.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/system.composition/9.0.0/system.composition.9.0.0.nupkg.sha512",
     "/home/anton/.nuget/packages/system.composition.attributedmodel/9.0.0/system.composition.attributedmodel.9.0.0.nupkg.sha512",

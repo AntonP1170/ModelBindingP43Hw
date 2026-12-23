@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ModelBindingHw")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e71343675978d51b22a634e32283a33f304019b9")]
 [assembly: System.Reflection.AssemblyProductAttribute("ModelBindingHw")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ModelBindingHw")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
